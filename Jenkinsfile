@@ -59,16 +59,18 @@ pipeline {
                     params.RUN_TESTS == true
                 }
             }
-            sh '''
-                   if [ -f build/application.txt ]; then
-                   echo "Test : application presente - OK"
-                   else
-                   echo "Test : application absente - ECHEC"
-                   exit 1
-                   fi
-              '''
-    }
-}
+            steps {
+                echo 'Execution des tests'
+                sh '''
+                    if [ -f build/application.txt ]; then
+                        echo "Test : application presente - OK"
+                    else
+                        echo "Test : application absente - ECHEC"
+                        exit 1
+                    fi
+                '''
+            }
+        }
 
         stage('Deploy') {
             steps {
@@ -83,26 +85,24 @@ pipeline {
         }
     }
 
+    post {
 
-post {
+        always {
+            echo 'Le pipeline est termine.'
+        }
 
-    always {
-        echo 'Le pipeline est termine.'
-    }
+        success {
+            echo 'SUCCESS : le pipeline a ete execute avec succes.'
+        }
 
-    success {
-        echo 'SUCCESS : le pipeline a ete execute avec succes.'
-    }
+        failure {
+            echo 'FAILURE : une erreur est survenue.'
+        }
 
-    failure {
-        echo 'FAILURE : une erreur est survenue.'
-    }
-
-    cleanup {
-        echo 'Fin du traitement Jenkins.'
+        cleanup {
+            echo 'Fin du traitement Jenkins.'
+        }
     }
 }
 
-
-}
 

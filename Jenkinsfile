@@ -59,15 +59,16 @@ pipeline {
                     params.RUN_TESTS == true
                 }
             }
-            steps {
-                echo 'Execution des tests'
-
-                sh '''
-                        echo "Simulation d'un echec des tests..."
-                        exit 1
-                '''
-            }
-        }
+            sh '''
+                   if [ -f build/application.txt ]; then
+                   echo "Test : application presente - OK"
+                   else
+                   echo "Test : application absente - ECHEC"
+                   exit 1
+                   fi
+              '''
+    }
+}
 
         stage('Deploy') {
             steps {

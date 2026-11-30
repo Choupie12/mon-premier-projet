@@ -53,24 +53,30 @@ pipeline {
             }
         }
 
-        stage('Test') {
-            when {
-                expression {
-                    params.RUN_TESTS == true
-                }
-            }
-            steps {
-                echo 'Execution des tests'
-                sh '''
-                    if [ -f build/application.txt ]; then
-                        echo "Test : application presente - OK"
-                    else
-                        echo "Test : application absente - ECHEC"
-                        exit 1
-                    fi
-                '''
-            }
+        
+stage('Test') {
+    when {
+        expression {
+            params.RUN_TESTS == true
         }
+    }
+
+    steps {
+        catchError(
+            buildResult: 'UNSTABLE',
+            stageResult: 'FAILURE',
+            message: 'Les tests ont echoue'
+        ) {
+            sh '''
+                echo "Simulation d'un echec des tests..."
+                exit 1
+            '''
+        }
+
+        echo 'Le Pipeline continue apres la gestion de l erreur.'
+    }
+}
+
 
         stage('Deploy') {
             steps {
@@ -101,6 +107,9 @@ pipeline {
 
         cleanup {
             echo 'Fin du traitement Jenkins.'
+        }
+        unstable {
+            echo 'UNSTABLE : le pipeline contient une erreur non bloquante.'
         }
     }
 }

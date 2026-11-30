@@ -61,13 +61,10 @@ pipeline {
             }
             steps {
                 echo 'Execution des tests'
+
                 sh '''
-                    if [ -f build/application.txt ]; then
-                        echo "Test : application presente - OK"
-                    else
-                        echo "Test : application absente - ECHEC"
+                        echo "Simulation d'un echec des tests..."
                         exit 1
-                    fi
                 '''
             }
         }

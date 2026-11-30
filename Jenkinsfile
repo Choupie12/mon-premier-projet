@@ -84,5 +84,27 @@ pipeline {
             }
         }
     }
+
+
+post {
+
+    always {
+        echo 'Le pipeline est termine.'
+    }
+
+    success {
+        echo 'SUCCESS : le pipeline a ete execute avec succes.'
+    }
+
+    failure {
+        echo 'FAILURE : une erreur est survenue.'
+    }
+
+    cleanup {
+        echo 'Fin du traitement Jenkins.'
+    }
+}
+
+
 }
 

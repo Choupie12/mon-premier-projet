@@ -62,18 +62,16 @@ stage('Test') {
     }
 
     steps {
-        catchError(
-            buildResult: 'UNSTABLE',
-            stageResult: 'FAILURE',
-            message: 'Les tests ont echoue'
-        ) {
-            sh '''
-                echo "Simulation d'un echec des tests..."
-                exit 1
-            '''
-        }
+        echo 'Execution des tests'
 
-        echo 'Le Pipeline continue apres la gestion de l erreur.'
+        sh '''
+            if [ -f build/application.txt ]; then
+                echo "Test : application presente - OK"
+            else
+                echo "Test : application absente - ECHEC"
+                exit 1
+            fi
+        '''
     }
 }
 
